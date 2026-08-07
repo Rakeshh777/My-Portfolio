@@ -62,19 +62,25 @@ export default function About({ setCurrentPage }: AboutProps) {
         >
           <div className="space-y-5">
             <h2 className="font-headline-xl text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight starlight-glow">
-              Hi, I am Rakesh 👋
+              Hi, I am Rakesh{' '}
+              <motion.span
+                initial={{ rotate: 0 }}
+                whileInView={{ rotate: [0, 22, 0] }}
+                whileHover={{ rotate: [0, 22, 0] }}
+                transition={{ delay: 0.3, duration: 0.7, ease: 'easeInOut' }}
+                className="inline-block origin-bottom"
+              >
+                👋
+              </motion.span>
             </h2>
           </div>
 
           <div className="max-w-xl space-y-6 text-on-surface-variant/90 font-body-lg text-base md:text-[17px] md:leading-[1.65] font-normal">
             <p>
-              I build scalable frontend systems that prioritize exceptional user experience, clean architecture, and long-term maintainability. My passion lies in transforming complex business requirements into intuitive, reliable products that are built to evolve.
+              I build scalable frontend applications that combine exceptional user experience with clean, maintainable architecture. I enjoy transforming complex business requirements into intuitive, reliable products that are built to evolve.
             </p>
             <p>
-              Throughout my career, I've taken ownership of end-to-end feature development, led frontend initiatives, modernized enterprise applications, and driven technical improvements that enhance both developer experience and product quality.
-            </p>
-            <p>
-              Beyond writing code, I enjoy collaborating across teams, refining engineering processes, and building software that delivers meaningful value to users and businesses alike.
+              Beyond writing code, I take ownership of features end-to-end, collaborate closely with cross-functional teams, and continuously improve engineering practices to deliver meaningful business impact.
             </p>
           </div>
 
