@@ -2,8 +2,46 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, Award, School, X, Star, Calendar, CheckCircle, Flame } from 'lucide-react';
 
+type HighlightGroup = {
+  role: string;
+  company: string;
+  period: string;
+  highlights: string[];
+};
+
+const HIGHLIGHTS: Record<string, HighlightGroup> = {
+  truecaller: {
+    role: 'Software Engineer - Web',
+    company: 'Truecaller',
+    period: '2022 - Present',
+    highlights: [
+      'Frontend ownership',
+      'POC responsibilities',
+      'Architecture',
+      'Framework migration',
+      'Salesforce integration',
+      'Testing strategy',
+      'CI/CD automation',
+      'Engineering standards',
+    ],
+  },
+  castAndCrew: {
+    role: 'Software Engineer',
+    company: 'Cast & Crew',
+    period: '2020 - 2022',
+    highlights: [
+      'Feature implementation',
+      'React/Vue development',
+      'Full Stack development',
+      'Performance tuning',
+      'Collaboration',
+    ],
+  },
+};
+
 export default function Experience() {
   const [showCertificate, setShowCertificate] = useState(false);
+  const [activeHighlight, setActiveHighlight] = useState<HighlightGroup | null>(null);
 
   return (
     <motion.section
@@ -66,6 +104,12 @@ export default function Experience() {
               <p className="text-on-surface-variant text-xs leading-relaxed">
                 Engineering high-performance, visually polished, and scalable web apps. Led performance optimization across global web client interfaces.
               </p>
+              <button
+                onClick={() => setActiveHighlight(HIGHLIGHTS.truecaller)}
+                className="text-white text-xs font-semibold hover:text-secondary hover:underline decoration-secondary transition-colors cursor-pointer self-end mt-1"
+              >
+                Highlights
+              </button>
             </div>
           </div>
         </motion.div>
@@ -95,6 +139,12 @@ export default function Experience() {
               <p className="text-on-surface-variant text-xs leading-relaxed">
                 Owned end-to-end features, conducted critical core React framework upgrades, and resolved cross-functional performance challenges.
               </p>
+              <button
+                onClick={() => setActiveHighlight(HIGHLIGHTS.castAndCrew)}
+                className="text-white text-xs font-semibold hover:text-secondary hover:underline decoration-secondary transition-colors cursor-pointer self-end mt-1"
+              >
+                Highlights
+              </button>
             </div>
           </div>
         </motion.div>
@@ -223,6 +273,47 @@ export default function Experience() {
                     </span>
                   </div>
                 </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Highlights Modal */}
+      <AnimatePresence>
+        {activeHighlight && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+          >
+            {/* Click backdrop to exit */}
+            <div className="absolute inset-0" onClick={() => setActiveHighlight(null)} />
+
+            <motion.div
+              initial={{ scale: 0.9, y: 30 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 30 }}
+              className="relative w-full max-w-2xl min-h-[300px] flex items-center justify-center bg-gradient-to-br from-[#121212] to-[#050505] rounded-2xl p-8 md:p-12 border-2 border-white/20 shadow-[0_0_60px_rgba(255,255,255,0.15)] z-10"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setActiveHighlight(null)}
+                className="absolute top-4 right-4 p-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/15 text-white transition-colors cursor-pointer"
+              >
+                <X className="size-5" />
+              </button>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+                {activeHighlight.highlights.map((point, index) => (
+                  <span
+                    key={index}
+                    className="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 text-white text-base md:text-lg font-semibold"
+                  >
+                    {point}
+                  </span>
+                ))}
               </div>
             </motion.div>
           </motion.div>
