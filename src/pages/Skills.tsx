@@ -140,20 +140,20 @@ const SKILLS_SCENE_TABLET: SceneOverride = {
  */
 const SKILLS_SCENE_MOBILE: SceneOverride = {
   lights: {
-    node: { distance: 30 },
+    node: { distance: 34 },
   },
   sun: {
-    radius: 11,
-    glow: { radius: 13 },
+    radius: 15,
+    glow: { radius: 17 },
   },
   orbits: {
-    baseRadius: 34,
-    radiusStep: 19,
+    baseRadius: 38,
+    radiusStep: 23,
   },
   icon: {
     // Proportional would be 15 (~15px on a 360px-wide phone); nudged up so
     // icons stay recognisable. Lower this if the outer ring ever clips.
-    spriteScale: 20,
+    spriteScale: 24,
   },
 };
 

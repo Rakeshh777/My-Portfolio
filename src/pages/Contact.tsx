@@ -108,8 +108,9 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Swirling Nebula Image view */}
-            <div className="relative h-44 rounded-xl overflow-hidden border border-white/10 bg-[#080808]/50 shadow-md">
+            {/* Swirling Nebula Image view — desktop only; below lg the columns
+                stack and this becomes filler between the details and the form. */}
+            <div className="relative hidden lg:block h-44 rounded-xl overflow-hidden border border-white/10 bg-[#080808]/50 shadow-md">
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIE69Xz98t-E8WmTzGSl8xIhSwrOjbpw40atirFkhaezkwti64d2tTLIIIuzZgWlkJrFt0SQ0S6PTw6Bnf-_N8wdS5KW4ADoAVngDfC0Y5ptDKVGCToe2Fgsb4LwmAN_wJCERsfRpw_OaGLqtKUNQWlHNYr6zaX6wn9vpEQESVGYO0j8lwIrv8FiWxbxY3TZBCP0OWGYbFX61MIk7X7NKOJirhu5ho1B3r2jG43ycKECr4QPEe5RyrdJALbe4Y3AdDXt-jdyvDLGD7"
                 alt="Deep Space Satellite View"
