@@ -118,9 +118,21 @@ export default function Skills() {
       orbit: 4,
     },
     {
+      name: 'GitHub Actions',
+      category: 'tools',
+      imgUrl: 'https://cdn.simpleicons.org/githubactions/2088FF',
+      orbit: 4,
+    },
+    {
       name: 'Git',
       category: 'tools',
       imgUrl: 'https://cdn.simpleicons.org/git/F05032',
+      orbit: 5,
+    },
+    {
+      name: 'Github',
+      category: 'tools',
+      imgUrl: 'https://cdn.simpleicons.org/github/FFFFFF',
       orbit: 5,
     },
     {
