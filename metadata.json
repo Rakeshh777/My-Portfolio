@@ -1,0 +1,6 @@
+{
+  "name": "Rakesh Dev Portfolio",
+  "description": "An interactive, immersive 3D developer portfolio for Rakesh Bhambhani, featuring cosmic visualizations, professional journey, and skill constellation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
