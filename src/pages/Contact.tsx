@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, MapPin, Clock, Send, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Github, Mail, MapPin, Clock, Send, CheckCircle2, ArrowRight } from 'lucide-react';
+
+const EMAIL = 'rakeshbhambhani7@gmail.com';
+
+const contactLinks = [
+  { label: 'Email', detail: EMAIL, href: `mailto:${EMAIL}`, icon: <Mail className="size-4" /> },
+  { label: 'LinkedIn', detail: 'rakesh-bhambhani', href: 'https://www.linkedin.com/in/rakesh-bhambhani/', icon: 'in' },
+  { label: 'GitHub', detail: 'Rakeshh777', href: 'https://github.com/Rakeshh777', icon: <Github className="size-4" /> },
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
   const isFormValid = Boolean(formData.name.trim() && isEmailValid && formData.message.trim());
 
@@ -14,6 +23,7 @@ export default function Contact() {
     if (!isFormValid) return;
 
     setIsSubmitting(true);
+    setHasError(false);
 
     try {
       const encodedFormData = new URLSearchParams({
@@ -28,13 +38,14 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encodedFormData.toString(),
       });
-      if (response.ok) {
-        setIsSubmitting(false);
-        setIsSuccess(true);
-        setFormData({ name: '', email: '', message: '' });
-      }
+      if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+
+      setIsSuccess(true);
+      setFormData({ name: '', email: '', message: '' });
     } catch (error) {
-      console.error("Error sending email");
+      console.error('Error sending message', error);
+      setHasError(true);
+    } finally {
       setIsSubmitting(false);
     }
   };
@@ -72,21 +83,25 @@ export default function Contact() {
             <div className="obsidian-card p-6 rounded-xl border border-white/10 bg-[#080808]/75 backdrop-blur-xl shadow-lg">
               <h3 className="font-label-md text-xs font-bold tracking-widest uppercase text-white mb-6">Social Nodes</h3>
               
-              <a
-                href="https://www.linkedin.com/in/rakesh-bhambhani/"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-4 p-3.5 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 transition-all group shadow-sm hover:border-white/15"
-              >
-                <div className="size-8 rounded-full bg-white/10 flex items-center justify-center text-white font-bold text-sm">
-                  in
-                </div>
-                <div className="flex-1">
-                  <p className="font-label-md text-sm text-white font-semibold">LinkedIn</p>
-                  <p className="text-[10px] text-on-surface-variant/70">Professional Network</p>
-                </div>
-                <ArrowRight className="size-4 text-on-surface-variant group-hover:translate-x-1 transition-transform" />
-              </a>
+              <div className="space-y-3">
+                {contactLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className="flex items-center gap-4 p-3.5 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 transition-all group shadow-sm hover:border-white/15"
+                  >
+                    <div className="size-8 shrink-0 rounded-full bg-white/10 flex items-center justify-center text-white font-bold text-sm">
+                      {link.icon}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-label-md text-sm text-white font-semibold">{link.label}</p>
+                      <p className="text-[10px] text-on-surface-variant/70 break-all">{link.detail}</p>
+                    </div>
+                    <ArrowRight className="size-4 shrink-0 text-on-surface-variant group-hover:translate-x-1 transition-transform" />
+                  </a>
+                ))}
+              </div>
 
               {/* Station Parameters */}
               <div className="mt-8 space-y-5">
@@ -94,7 +109,7 @@ export default function Contact() {
                   <MapPin className="size-4 text-secondary/70 mt-0.5" />
                   <div>
                     <p className="font-label-md text-xs text-white font-semibold">Base Station</p>
-                    <p className="text-on-surface-variant/70 text-xs">Remote / Virtual Office</p>
+                    <p className="text-on-surface-variant/70 text-xs">Bangalore, India</p>
                   </div>
                 </div>
 
@@ -144,7 +159,7 @@ export default function Contact() {
                     />
                     <label
                       htmlFor="name"
-                      className="absolute left-0 top-3 text-xs text-on-surface-variant/70 transition-all duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-secondary font-medium"
+                      className="absolute left-0 -top-4 text-xs text-on-surface-variant/70 pointer-events-none transition-all duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-secondary font-medium"
                     >
                       Name
                     </label>
@@ -164,7 +179,7 @@ export default function Contact() {
                     />
                     <label
                       htmlFor="email"
-                      className="absolute left-0 top-3 text-xs text-on-surface-variant/70 transition-all duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-secondary font-medium"
+                      className="absolute left-0 -top-4 text-xs text-on-surface-variant/70 pointer-events-none transition-all duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-secondary font-medium"
                     >
                       Email
                     </label>
@@ -185,7 +200,7 @@ export default function Contact() {
                   />
                   <label
                     htmlFor="message"
-                    className="absolute left-0 top-3 text-xs text-on-surface-variant/70 transition-all duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-secondary font-medium"
+                    className="absolute left-0 -top-4 text-xs text-on-surface-variant/70 pointer-events-none transition-all duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-secondary font-medium"
                   >
                     Message
                   </label>
@@ -199,7 +214,7 @@ export default function Contact() {
                     className="w-full relative group bg-white text-on-primary font-label-md text-sm font-semibold py-4 rounded-lg active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden shadow-[0_0_15px_rgba(255,255,255,0.1)] cursor-pointer"
                   >
                     <span className="relative z-10 flex items-center justify-center gap-2">
-                      {isSubmitting ? 'Securing Relay...' : 'Send Email'}
+                      {isSubmitting ? 'Sending...' : 'Send Message'}
                       {!isSubmitting && <Send className="size-4 transition-transform group-hover:translate-x-1" />}
                     </span>
                     {/* Glowing scanning laser beam */}
@@ -207,10 +222,12 @@ export default function Contact() {
                   </button>
                 </div>
 
-                {/* Encrypted relay footer banner */}
-                <p className="text-center text-on-surface-variant/50 text-[10px] tracking-wider uppercase font-semibold flex items-center justify-center gap-1.5 select-none">
-                  <ShieldCheck className="size-3 text-secondary" /> Encryption Layer: Active. Routed through secure celestial relays.
-                </p>
+                {hasError && (
+                  <p role="alert" className="text-center text-sm text-red-300">
+                    Your message could not be sent. Please try again, or email me at{' '}
+                    <a href={`mailto:${EMAIL}`} className="underline hover:text-white">{EMAIL}</a>.
+                  </p>
+                )}
 
               </form>
 
@@ -230,15 +247,15 @@ export default function Contact() {
                     >
                       <CheckCircle2 className="size-8 text-white" />
                     </motion.div>
-                    <h4 className="text-white text-lg font-bold font-headline-lg-mobile">Transmission Received</h4>
+                    <h4 className="text-white text-lg font-bold font-headline-lg-mobile">Message Sent</h4>
                     <p className="text-on-surface-variant text-xs max-w-xs mt-2 leading-relaxed">
-                      Your packet has been decrypted successfully by Aether relays. Rakesh will get in touch with you shortly.
+                      Thanks for reaching out. I will get back to you as soon as possible.
                     </p>
                     <button
                       onClick={() => setIsSuccess(false)}
                       className="mt-6 text-white hover:text-secondary text-xs font-bold hover:underline decoration-secondary cursor-pointer"
                     >
-                      Send another transmission
+                      Send another message
                     </button>
                   </motion.div>
                 )}

@@ -68,11 +68,11 @@ export default function Home({ setCurrentPage }: HomeProps) {
           className="lg:col-span-4 flex flex-col items-start lg:items-start text-left lg:text-left order-1 lg:order-1"
         >
           <div className="space-y-4">
-            <h1 className="font-headline-xl text-4xl md:text-5xl lg:text-7xl font-extrabold text-white tracking-tighter leading-none select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
-              Frontend<br className="hidden lg:block" /> Engineer
+            <h1 className="font-headline-xl text-4xl md:text-5xl xl:text-7xl font-extrabold text-white tracking-tighter leading-none select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
+              Full Stack<br className="hidden lg:block" /> Engineer
             </h1>
             <p className="font-label-md text-xs md:text-sm tracking-[0.25em] text-on-surface-variant/90 uppercase font-medium">
-              Building scalable systems.
+              Vue, Nuxt, React &amp; Node.js
             </p>
           </div>
           
@@ -102,7 +102,7 @@ export default function Home({ setCurrentPage }: HomeProps) {
             </div>
 
             {/* Circular Portrait Image Container */}
-            <div className="w-60 h-60 md:w-72 md:h-72 lg:w-96 lg:h-96 rounded-full border border-white/10 overflow-hidden bg-[#0a0a0a] shadow-[0_0_40px_rgba(255,255,255,0.05)] hover:border-white/20 transition-all duration-700 hover:scale-[1.02]">
+            <div className="w-60 h-60 md:w-72 md:h-72 lg:w-64 lg:h-64 xl:w-96 xl:h-96 rounded-full border border-white/10 overflow-hidden bg-[#0a0a0a] shadow-[0_0_40px_rgba(255,255,255,0.05)] hover:border-white/20 transition-all duration-700 hover:scale-[1.02]">
               <img
                 src={pic1}
                 alt="Rakesh Bhambhani"
@@ -127,7 +127,7 @@ export default function Home({ setCurrentPage }: HomeProps) {
                 {/* <span className="inline-block h-7 md:h-9 w-px bg-white/80 animate-pulse" aria-hidden="true" /> */}
               </h2>
               <p className="font-body-lg text-sm md:text-base text-on-surface-variant/80 leading-relaxed font-normal">
-                Front end developer who writes clean, elegant and efficient code. Dedicated to building immersive, interactive modern web landscapes.
+                Software engineer with 4+ years of experience building web applications. I own features from requirements to production, modernize platforms, and help teams adopt AI-assisted development.
               </p>
             </div>
 

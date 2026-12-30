@@ -48,6 +48,11 @@ export default function App() {
   // Handle keyboard arrow navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Leave the arrow keys alone while someone is typing or using a shortcut.
+      const target = e.target as HTMLElement | null;
+      const isTyping = Boolean(target?.closest?.('input, textarea, select, [contenteditable="true"]'));
+      if (isTyping || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
       const order: Page[] = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
       const currentIndex = order.indexOf(currentPage);
 
