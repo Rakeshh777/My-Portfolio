@@ -62,7 +62,7 @@ export default function Contact() {
         
         {/* Header Hero Section */}
         <div className="text-center space-y-4">
-          <h1 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
+          <h1 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
             Get in touch
           </h1>
           <p className="max-w-2xl mx-auto text-on-surface-variant/85 font-body-lg text-sm md:text-base leading-relaxed">
@@ -125,7 +125,8 @@ export default function Contact() {
             <div className="relative hidden lg:block h-44 rounded-xl overflow-hidden border border-white/10 bg-[#080808]/50 shadow-md">
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIE69Xz98t-E8WmTzGSl8xIhSwrOjbpw40atirFkhaezkwti64d2tTLIIIuzZgWlkJrFt0SQ0S6PTw6Bnf-_N8wdS5KW4ADoAVngDfC0Y5ptDKVGCToe2Fgsb4LwmAN_wJCERsfRpw_OaGLqtKUNQWlHNYr6zaX6wn9vpEQESVGYO0j8lwIrv8FiWxbxY3TZBCP0OWGYbFX61MIk7X7NKOJirhu5ho1B3r2jG43ycKECr4QPEe5RyrdJALbe4Y3AdDXt-jdyvDLGD7"
-                alt="Deep Space Satellite View"
+                alt=""
+                loading="lazy"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 hover:brightness-95 hover:scale-105 transition-all duration-700 ease-in-out"
               />

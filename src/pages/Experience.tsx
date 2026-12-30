@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { MapPin, Award, School, X, Star, Calendar } from 'lucide-react';
 import MissionStats from '../components/MissionStats';
 
@@ -77,6 +77,7 @@ const COURSES = [
 ];
 
 export default function Experience() {
+  const reduceMotion = useReducedMotion();
   const [showCertificate, setShowCertificate] = useState(false);
   const [activeHighlight, setActiveHighlight] = useState<HighlightGroup | null>(null);
 
@@ -90,7 +91,7 @@ export default function Experience() {
     >
       {/* Title Section */}
       <div className="max-w-[960px] w-full text-center mb-16 z-10 space-y-4">
-        <h1 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
+        <h1 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
           Experience
         </h1>
         <p className="text-on-surface-variant/80 font-body-lg text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-normal">
@@ -110,7 +111,7 @@ export default function Experience() {
               stroke="rgba(255, 255, 255, 0.12)"
               strokeWidth="2.5"
               strokeDasharray="8 8"
-              animate={{ strokeDashoffset: [-200, 0] }}
+              animate={reduceMotion ? undefined : { strokeDashoffset: [-200, 0] }}
               transition={{ repeat: Infinity, duration: 20, ease: 'linear' }}
             />
           </svg>

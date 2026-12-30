@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Page } from '../types';
 import { Download, ExternalLink, Printer, X, Home, User, Briefcase, Code2, FolderGit2, Mail } from 'lucide-react';
-import logo from '../../assets/logo.webp';
+import logo from '../../assets/logo-small.webp';
 
 interface HeaderProps {
   currentPage: Page;

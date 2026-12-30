@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as THREE from 'three';
 import { SkillNode } from '../types';
 
@@ -225,6 +225,7 @@ const SKILLS: SkillNode[] = [
 
 export default function Skills() {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -460,28 +461,29 @@ export default function Skills() {
 
     // Animation Loop
     let animationId: number;
-    const clock = new THREE.Clock();
 
     const animate = () => {
       animationId = requestAnimationFrame(animate);
 
-      const elapsedTime = clock.getElapsedTime();
+      const elapsedTime = performance.now() / 1000;
 
       // Rotate skill orbits
-      orbits.forEach((orbit) => {
-        orbit.group.rotation.y += orbit.speed;
-      });
+      if (!reduceMotion) {
+        orbits.forEach((orbit) => {
+          orbit.group.rotation.y += orbit.speed;
+        });
 
-      // Pulse the central Sun glow
-      sunGlow.scale.setScalar(
-        1 + Math.sin(elapsedTime * sunConfig.glow.pulseSpeed) * sunConfig.glow.pulseAmount
-      );
+        // Pulse the central Sun glow
+        sunGlow.scale.setScalar(
+          1 + Math.sin(elapsedTime * sunConfig.glow.pulseSpeed) * sunConfig.glow.pulseAmount
+        );
 
-      // Camera position shift with mouse parallax
-      camera.position.x += (mouseX - camera.position.x) * cameraConfig.parallax.easing;
-      camera.position.y +=
-        (-mouseY + cameraConfig.position.y - camera.position.y) * cameraConfig.parallax.easing;
-      camera.lookAt(cameraConfig.lookAt.x, cameraConfig.lookAt.y, cameraConfig.lookAt.z);
+        // Camera position shift with mouse parallax
+        camera.position.x += (mouseX - camera.position.x) * cameraConfig.parallax.easing;
+        camera.position.y +=
+          (-mouseY + cameraConfig.position.y - camera.position.y) * cameraConfig.parallax.easing;
+        camera.lookAt(cameraConfig.lookAt.x, cameraConfig.lookAt.y, cameraConfig.lookAt.z);
+      }
 
       renderer.render(scene, camera);
     };
@@ -504,7 +506,7 @@ export default function Skills() {
       renderer.dispose();
       scene.clear();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <motion.section
@@ -517,10 +519,10 @@ export default function Skills() {
       {/* Front-Facing Content HUD Overlay */}
       <div className="absolute top-24 md:top-32 left-0 right-0 flex flex-col items-center pointer-events-none z-20 px-6">
         <div className="text-center space-y-4 max-w-3xl">
-          <h2 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+          <h2 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight filter drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
             Tech <span className="text-secondary font-bold">Expertise</span>
           </h2>
-          <p className="font-body-lg text-sm md:text-base text-on-surface-variant/85 max-w-xl mx-auto leading-relaxed select-none">
+          <p className="font-body-lg text-sm md:text-base text-on-surface-variant/85 max-w-xl mx-auto leading-relaxed">
             The languages, frameworks and tools I use to take features from idea to production.
           </p>
         </div>

@@ -1,19 +1,21 @@
 import { useState, useEffect } from 'react';
+import { MotionConfig, useReducedMotion } from 'motion/react';
 import { Page } from './types';
 import Starfield from './components/Starfield';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import LazySkills from './components/LazySkills';
 
 // Page Views
 import Home from './pages/Home';
 import About from './pages/About';
-import Skills from './pages/Skills';
 import Experience from './pages/Experience';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const pageFromHash = window.location.hash.replace('#', '') as Page;
@@ -41,7 +43,7 @@ export default function App() {
     const element = document.getElementById(page);
     if (element) {
       const y = element.getBoundingClientRect().top + window.scrollY + 30;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -71,7 +73,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentPage]);
+  }, [currentPage, reduceMotion]);
 
   // Setup intersection observer to update current page indicator on scroll
   useEffect(() => {
@@ -104,45 +106,47 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen text-on-surface select-none overflow-x-hidden font-sans bg-[#050505]">
-      {/* Background Celestial Starfield */}
-      <Starfield currentPage={currentPage} />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen text-on-surface overflow-x-hidden font-sans bg-[#050505]">
+        {/* Background Celestial Starfield */}
+        <Starfield currentPage={currentPage} />
 
-      {/* Persistent Global HUD Top NavBar */}
-      <Header currentPage={currentPage} setCurrentPage={handlePageChange} />
+        {/* Persistent Global HUD Top NavBar */}
+        <Header currentPage={currentPage} setCurrentPage={handlePageChange} />
 
-      {/* Main Continuous Single Page Scroll Area */}
-      <main className="relative min-h-screen w-full z-10 flex flex-col justify-between">
-        <div className="flex-1 w-full flex flex-col">
-          <section id="home" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
-            <Home setCurrentPage={handlePageChange} />
-          </section>
+        {/* Main Continuous Single Page Scroll Area */}
+        <main className="relative min-h-screen w-full z-10 flex flex-col justify-between">
+          <div className="flex-1 w-full flex flex-col">
+            <section id="home" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
+              <Home setCurrentPage={handlePageChange} />
+            </section>
           
-          <section id="about" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
-            <About setCurrentPage={handlePageChange} />
-          </section>
+            <section id="about" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
+              <About setCurrentPage={handlePageChange} />
+            </section>
           
-          <section id="experience" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
-            <Experience />
-          </section>
+            <section id="experience" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
+              <Experience />
+            </section>
           
-          <section id="skills" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
-            <Skills />
-          </section>
+            <section id="skills" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
+              <LazySkills />
+            </section>
 
-          <section id="projects" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
-            <Projects />
-          </section>
+            <section id="projects" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
+              <Projects />
+            </section>
           
           
-          <section id="contact" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
-            <Contact />
-          </section>
-        </div>
+            <section id="contact" className="w-full min-h-screen scroll-mt-28 md:scroll-mt-32">
+              <Contact />
+            </section>
+          </div>
 
-        {/* Consistent Global Footer */}
-        <Footer />
-      </main>
-    </div>
+          {/* Consistent Global Footer */}
+          <Footer />
+        </main>
+      </div>
+    </MotionConfig>
   );
 }
