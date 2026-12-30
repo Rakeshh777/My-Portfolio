@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Award, School, X, Star, Calendar, CheckCircle, Flame } from 'lucide-react';
+import { MapPin, Award, School, X, Star, Calendar } from 'lucide-react';
+import MissionStats from '../components/MissionStats';
 
 type HighlightGroup = {
   role: string;
@@ -233,22 +234,7 @@ export default function Experience() {
 
       </div>
 
-      {/* Experience Metrics Stats Grid */}
-      <div className="max-w-[960px] w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-20 z-10">
-        <div className="glass-card rounded-xl flex flex-col gap-3 border-l-4 border-white bg-[#080808]/50 p-6 shadow-md">
-          <p className="text-on-surface-variant/60 text-xs uppercase tracking-[0.2em] font-semibold flex items-center gap-1.5">
-            <Flame className="size-4 text-secondary" /> Industry Tenure
-          </p>
-          <p className="text-white text-4xl font-black font-headline-xl">4+ Years</p>
-        </div>
-
-        <div className="glass-card rounded-xl flex flex-col gap-3 border-l-4 border-white bg-[#080808]/50 p-6 shadow-md">
-          <p className="text-on-surface-variant/60 text-xs uppercase tracking-[0.2em] font-semibold flex items-center gap-1.5">
-            <CheckCircle className="size-4 text-secondary" /> Test Coverage Raised
-          </p>
-          <p className="text-white text-4xl font-black font-headline-xl">45% → 75%</p>
-        </div>
-      </div>
+      <MissionStats />
 
       {/* Interactive Digital Certificate Modal */}
       <AnimatePresence>
