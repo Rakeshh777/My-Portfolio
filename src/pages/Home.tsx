@@ -150,7 +150,7 @@ export default function Home({ setCurrentPage }: HomeProps) {
         onClick={() => setCurrentPage('about')}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 opacity-50 hover:opacity-100 cursor-pointer transition-opacity"
       >
-        <span className="font-label-sm text-[10px] tracking-[0.2em] uppercase text-on-surface-variant font-semibold">Descend</span>
+        <span className="font-label-sm text-[10px] tracking-[0.2em] uppercase text-on-surface-variant font-semibold">Scroll</span>
         <ChevronDown className="size-4 text-on-surface-variant" />
       </motion.div>
     </motion.section>

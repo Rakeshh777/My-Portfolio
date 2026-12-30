@@ -7,6 +7,8 @@
 
   /* Brand parameters matching the Obsidian Deep specifications */
   --color-secondary: #bac8da;
+  /* The one accent: Vue green. Use it for what is active, selected or improved. */
+  --color-accent: #42d392;
   --color-on-primary: #2f3131;
   --color-on-surface-variant: #c4c7c8;
 }
@@ -40,6 +42,11 @@ html, body {
   overflow-x: hidden;
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* Custom scrollbars */

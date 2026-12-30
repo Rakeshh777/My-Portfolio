@@ -40,7 +40,7 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
           className="font-headline-sm flex items-center whitespace-nowrap text-lg md:text-xl text-white tracking-tight font-bold cursor-pointer hover:scale-105 transition-transform -ml-1"
         >
           <img src={logo} alt="Rakesh Bhambhani Logo" className="inline-block w-8 h-8 md:w-8 md:h-8 mr-2 rounded-full shrink-0" />
-          Rakesh<span className="text-secondary font-medium">.Dev</span>
+          Rakesh<span className="text-accent font-medium">.Dev</span>
         </div>
 
         {/* Navigation - Desktop; narrower screens use the bottom bar */}
@@ -59,7 +59,7 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
                 {isActive && (
                   <motion.div
                     layoutId="activeTabIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent rounded-full"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -88,7 +88,7 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
               onClick={() => setCurrentPage(item.value)}
               aria-label={item.label}
               className={`flex items-center gap-1.5 text-xs font-medium py-2 px-2.5 sm:px-3 rounded-full transition-all ${
-                isActive ? 'text-white bg-white/10' : 'text-on-surface-variant/60 hover:text-white'
+                isActive ? 'text-accent bg-white/10' : 'text-on-surface-variant/60 hover:text-white'
               }`}
             >
               <Icon className="size-4 shrink-0 sm:hidden" />

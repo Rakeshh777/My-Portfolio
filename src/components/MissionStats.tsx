@@ -161,7 +161,7 @@ function StatItem({ stat, index, isActive }: { stat: Stat; index: number; isActi
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
             <motion.div
-              className="h-full rounded-full bg-white"
+              className="h-full rounded-full bg-accent"
               initial={reduceMotion ? false : { width: `${stat.bars.before}%` }}
               animate={{ width: `${isActive || reduceMotion ? stat.bars.after : stat.bars.before}%` }}
               transition={{ duration: COUNT_SECONDS, delay, ease: EASE_OUT }}

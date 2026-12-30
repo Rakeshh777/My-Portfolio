@@ -91,7 +91,7 @@ export default function Experience() {
       {/* Title Section */}
       <div className="max-w-[960px] w-full text-center mb-16 z-10 space-y-4">
         <h1 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
-          Professional Odyssey
+          Experience
         </h1>
         <p className="text-on-surface-variant/80 font-body-lg text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-normal">
           Where I have worked, what I owned, and what changed because of it.
@@ -127,9 +127,9 @@ export default function Experience() {
           <div className="glass-card p-6 rounded-xl border border-white/10 bg-[#080808]/70 backdrop-blur-xl hover:border-white/25 hover:scale-[1.02] transition-all duration-300 shadow-[inset_0_0_20px_rgba(255,255,255,0.02)]">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-white/50 uppercase">Current Station</span>
+                <span className="text-[10px] font-bold tracking-[0.25em] text-white/50 uppercase">Current role</span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white flex items-center gap-1.5 shadow-[0_0_10px_rgba(255,255,255,0.1)]">
-                  <Star className="size-3 fill-white" /> 09/2024 - Present
+                  <Star className="size-3 fill-accent text-accent" /> 09/2024 - Present
                 </span>
               </div>
               <h3 className="text-white text-xl font-bold font-headline-lg-mobile mt-1">Software Engineer (Web)</h3>
@@ -143,7 +143,7 @@ export default function Experience() {
               </p>
               <button
                 onClick={() => setActiveHighlight(HIGHLIGHTS.truecaller)}
-                className="text-white text-xs font-semibold hover:text-secondary hover:underline decoration-secondary transition-colors cursor-pointer self-end mt-1"
+                className="text-accent text-xs font-semibold hover:underline decoration-accent transition-colors cursor-pointer self-end mt-1"
               >
                 Highlights
               </button>
@@ -162,7 +162,7 @@ export default function Experience() {
           <div className="glass-card p-6 rounded-xl border border-white/10 bg-[#080808]/70 backdrop-blur-xl hover:border-white/25 hover:scale-[1.02] transition-all duration-300 shadow-[inset_0_0_20px_rgba(255,255,255,0.02)]">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-white/50 uppercase">Previous Station</span>
+                <span className="text-[10px] font-bold tracking-[0.25em] text-white/50 uppercase">Previous role</span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/5 text-on-surface-variant">
                   08/2022 - 08/2024
                 </span>
@@ -178,7 +178,7 @@ export default function Experience() {
               </p>
               <button
                 onClick={() => setActiveHighlight(HIGHLIGHTS.castAndCrew)}
-                className="text-white text-xs font-semibold hover:text-secondary hover:underline decoration-secondary transition-colors cursor-pointer self-end mt-1"
+                className="text-accent text-xs font-semibold hover:underline decoration-accent transition-colors cursor-pointer self-end mt-1"
               >
                 Highlights
               </button>
@@ -200,7 +200,7 @@ export default function Experience() {
             </div>
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-white/50 uppercase">Academic Foundation</span>
+                <span className="text-[10px] font-bold tracking-[0.25em] text-white/50 uppercase">Education</span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/5 text-on-surface-variant">
                   Graduated 2019
                 </span>

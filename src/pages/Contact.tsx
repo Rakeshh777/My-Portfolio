@@ -62,11 +62,8 @@ export default function Contact() {
         
         {/* Header Hero Section */}
         <div className="text-center space-y-4">
-          <span className="inline-block text-[10px] font-bold tracking-[0.3em] uppercase text-secondary opacity-80 select-none">
-            Communication Channel
-          </span>
           <h1 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
-            Initiate Contact
+            Get in touch
           </h1>
           <p className="max-w-2xl mx-auto text-on-surface-variant/85 font-body-lg text-sm md:text-base leading-relaxed">
             Whether you are starting a project, have business inquiries or just want to say hi, my inbox is always open so feel free to reach out and I will get back to you as soon as possible.
@@ -81,7 +78,7 @@ export default function Contact() {
             
             {/* Social Nodes Card */}
             <div className="obsidian-card p-6 rounded-xl border border-white/10 bg-[#080808]/75 backdrop-blur-xl shadow-lg">
-              <h3 className="font-label-md text-xs font-bold tracking-widest uppercase text-white mb-6">Social Nodes</h3>
+              <h3 className="font-label-md text-xs font-bold tracking-widest uppercase text-white mb-6">Contact details</h3>
               
               <div className="space-y-3">
                 {contactLinks.map((link) => (
@@ -108,7 +105,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <MapPin className="size-4 text-secondary/70 mt-0.5" />
                   <div>
-                    <p className="font-label-md text-xs text-white font-semibold">Base Station</p>
+                    <p className="font-label-md text-xs text-white font-semibold">Location</p>
                     <p className="text-on-surface-variant/70 text-xs">Bangalore, India</p>
                   </div>
                 </div>
@@ -116,7 +113,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <Clock className="size-4 text-secondary/70 mt-0.5" />
                   <div>
-                    <p className="font-label-md text-xs text-white font-semibold">Active Hours</p>
+                    <p className="font-label-md text-xs text-white font-semibold">Working hours</p>
                     <p className="text-on-surface-variant/70 text-xs">0900 - 1800 IST</p>
                   </div>
                 </div>
