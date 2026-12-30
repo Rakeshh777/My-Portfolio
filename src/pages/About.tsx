@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { DraftingCompass, Rocket, Star, UsersRound, Compass } from 'lucide-react';
+import { Bot, Rocket, Star, UsersRound, Compass } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Page } from '../types';
 
@@ -18,29 +18,29 @@ export default function About({ setCurrentPage }: AboutProps) {
     {
       title: 'Ownership',
       icon: Star,
-      bullets: ['Led BizIM frontend', 'Primary FE POC'],
-      className: 'lg:left-[6%] lg:top-[4%] lg:w-[35%] lg:min-h-[250px]',
+      bullets: ['Frontend owner of business messaging', 'From requirements to production'],
+      className: 'xl:left-[6%] xl:top-[4%] xl:w-[35%] xl:min-h-[250px]',
       floatDelay: 0,
     },
     {
-      title: 'Architecture',
-      icon: DraftingCompass,
-      bullets: ['Scalable frontend architecture', 'Maintainable modular systems'],
-      className: 'lg:right-0 lg:top-[8%] lg:w-[49%] lg:min-h-[190px]',
+      title: 'AI Development',
+      icon: Bot,
+      bullets: ['Shared AI coding agent guidelines', 'Reusable skills & MCP servers'],
+      className: 'xl:right-0 xl:top-[8%] xl:w-[49%] xl:min-h-[190px]',
       floatDelay: 0.4,
     },
     {
       title: 'Collaboration',
       icon: UsersRound,
-      bullets: ['Technical Requirements (TRDs)', 'Code Reviews & Mentorship', 'Cross-team Planning'],
-      className: 'lg:left-[6%] lg:bottom-[4%] lg:w-[49%] lg:min-h-[270px]',
+      bullets: ['Backend, Android, data, design & product', 'Salesforce technical contact', 'Thorough code reviews'],
+      className: 'xl:left-[6%] xl:bottom-[4%] xl:w-[49%] xl:min-h-[270px]',
       floatDelay: 0.8,
     },
     {
       title: 'Migration',
       icon: Rocket,
-      bullets: ['Nuxt 2 to Nuxt 3 upgrade path', 'Centralized testing environment'],
-      className: 'lg:right-0 lg:bottom-[4%] lg:w-[35%] lg:min-h-[210px]',
+      bullets: ['Vue 2 to Vue 3 and Vite', 'Nuxt 2 to 3 to 4', 'CI test quality gates'],
+      className: 'xl:right-0 xl:bottom-[4%] xl:w-[35%] xl:min-h-[210px]',
       floatDelay: 1.2,
     },
   ];
@@ -77,10 +77,10 @@ export default function About({ setCurrentPage }: AboutProps) {
 
           <div className="max-w-xl space-y-6 text-on-surface-variant/90 font-body-lg text-base md:text-[17px] md:leading-[1.65] font-normal">
             <p>
-              I build scalable frontend applications that combine exceptional user experience with clean, maintainable architecture. I enjoy transforming complex business requirements into intuitive, reliable products that are built to evolve.
+              I am a full stack software engineer with 4+ years of experience in Vue, Nuxt, React and Node.js. At Truecaller, I own the frontend of the business messaging product across its public-facing and internal platforms.
             </p>
             <p>
-              Beyond writing code, I take ownership of features end-to-end, collaborate closely with cross-functional teams, and continuously improve engineering practices to deliver meaningful business impact.
+              Beyond shipping features, I modernize platforms, raise the bar on testing and security, and help my team build with AI. I work closely with product, design and backend teams from the first requirement to production support.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export default function About({ setCurrentPage }: AboutProps) {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.9 }}
-          className="lg:col-span-7 relative grid gap-5 md:grid-cols-2 lg:block lg:h-[680px] w-full"
+          className="lg:col-span-7 relative grid gap-5 md:grid-cols-2 xl:block xl:h-[680px] w-full"
         >
           {focusCards.map((card, index) => {
             const Icon = card.icon;
@@ -107,7 +107,7 @@ export default function About({ setCurrentPage }: AboutProps) {
             return (
               <motion.div
                 key={card.title}
-                className={`obsidian-card group relative lg:absolute rounded-2xl px-6 py-7 md:px-8 md:py-8 overflow-hidden ${card.className}`}
+                className={`obsidian-card group relative xl:absolute rounded-2xl px-6 py-7 md:px-8 md:py-8 overflow-hidden ${card.className}`}
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.35 }}

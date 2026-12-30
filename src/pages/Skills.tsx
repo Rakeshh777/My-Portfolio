@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as THREE from 'three';
 import { SkillNode } from '../types';
 
@@ -196,113 +196,36 @@ function resolveSceneForViewport(width: number): SceneConfig {
 /** The resolved config the scene actually consumes. */
 const SKILLS_SCENE = resolveSceneForViewport(getViewportWidth());
 
+// Icons are served from public/skills so the scene does not depend on third-party CDNs.
 const SKILLS: SkillNode[] = [
-  {
-    name: 'JavaScript',
-    category: 'core',
-    imgUrl: 'https://cdn.simpleicons.org/javascript/F7DF1E',
-    orbit: 1,
-  },
-  {
-    name: 'TypeScript',
-    category: 'core',
-    imgUrl: 'https://cdn.simpleicons.org/typescript/3178C6',
-    orbit: 2,
-  },
-  {
-    name: 'Vue.js',
-    category: 'frameworks',
-    imgUrl: 'https://cdn.simpleicons.org/vuedotjs/4FC08D',
-    orbit: 1,
-  },
-  {
-    name: 'Nuxt.js',
-    category: 'frameworks',
-    imgUrl: 'https://cdn.simpleicons.org/nuxt/00DC82',
-    orbit: 2,
-  },
-  {
-    name: 'React',
-    category: 'frameworks',
-    imgUrl: 'https://cdn.simpleicons.org/react/61DAFB',
-    orbit: 3,
-  },
-  {
-    name: 'Vuetify',
-    category: 'frameworks',
-    imgUrl: 'https://cdn.simpleicons.org/vuetify/1867C0',
-    orbit: 3,
-  },
-  {
-    name: 'Redux',
-    category: 'frameworks',
-    imgUrl: 'https://cdn.simpleicons.org/redux/764ABC',
-    orbit: 3,
-  },
-  {
-    name: 'GraphQL',
-    category: 'backend',
-    imgUrl: 'https://cdn.simpleicons.org/graphql/E10098',
-    orbit: 4,
-  },
-  {
-    name: 'Node.js',
-    category: 'backend',
-    imgUrl: 'https://cdn.simpleicons.org/nodedotjs/5FA04E',
-    orbit: 4,
-  },
-  {
-    name: 'SCSS',
-    category: 'tools',
-    imgUrl: 'https://cdn.simpleicons.org/sass/CC6699',
-    orbit: 4,
-  },
-  {
-    name: 'GitHub Actions',
-    category: 'tools',
-    imgUrl: 'https://cdn.simpleicons.org/githubactions/2088FF',
-    orbit: 4,
-  },
-  {
-    name: 'Git',
-    category: 'tools',
-    imgUrl: 'https://cdn.simpleicons.org/git/F05032',
-    orbit: 5,
-  },
-  {
-    name: 'Github',
-    category: 'tools',
-    imgUrl: 'https://cdn.simpleicons.org/github/FFFFFF',
-    orbit: 5,
-  },
-  {
-    name: 'AWS',
-    category: 'tools',
-    imgUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg',
-    orbit: 5,
-  },
-  {
-    name: 'Salesforce',
-    category: 'tools',
-    imgUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg',
-    orbit: 5,
-  },
-  {
-    name: 'Postman',
-    category: 'tools',
-    imgUrl: 'https://cdn.simpleicons.org/postman/FF6C37',
-    orbit: 5,
-  },
-  {
-    name: 'Firebase',
-    category: 'tools',
-    imgUrl: 'https://cdn.simpleicons.org/firebase/FFCA28',
-    orbit: 5,
-  },
+  { name: 'JavaScript', category: 'core', imgUrl: '/skills/javascript.svg', orbit: 1 },
+  { name: 'Vue.js & Vuex', category: 'frameworks', imgUrl: '/skills/vue.svg', orbit: 1 },
+  { name: 'TypeScript', category: 'core', imgUrl: '/skills/typescript.svg', orbit: 2 },
+  { name: 'Nuxt', category: 'frameworks', imgUrl: '/skills/nuxt.svg', orbit: 2 },
+  { name: 'Vite', category: 'tools', imgUrl: '/skills/vite.svg', orbit: 2 },
+  { name: 'React', category: 'frameworks', imgUrl: '/skills/react.svg', orbit: 3 },
+  { name: 'Vuetify', category: 'frameworks', imgUrl: '/skills/vuetify.svg', orbit: 3 },
+  { name: 'Redux', category: 'frameworks', imgUrl: '/skills/redux.svg', orbit: 3 },
+  { name: 'MCP & AI coding agents', category: 'tools', imgUrl: '/skills/mcp.svg', orbit: 3 },
+  { name: 'GraphQL', category: 'backend', imgUrl: '/skills/graphql.svg', orbit: 4 },
+  { name: 'Node.js', category: 'backend', imgUrl: '/skills/nodejs.svg', orbit: 4 },
+  { name: 'Express', category: 'backend', imgUrl: '/skills/express.svg', orbit: 4 },
+  { name: 'SCSS', category: 'core', imgUrl: '/skills/sass.svg', orbit: 4 },
+  { name: 'GitHub Actions', category: 'tools', imgUrl: '/skills/githubactions.svg', orbit: 4 },
+  { name: 'Vitest', category: 'tools', imgUrl: '/skills/vitest.svg', orbit: 4 },
+  { name: 'Git', category: 'tools', imgUrl: '/skills/git.svg', orbit: 5 },
+  { name: 'GitHub', category: 'tools', imgUrl: '/skills/github.svg', orbit: 5 },
+  { name: 'AWS', category: 'backend', imgUrl: '/skills/aws.svg', orbit: 5 },
+  { name: 'MySQL', category: 'backend', imgUrl: '/skills/mysql.svg', orbit: 5 },
+  { name: 'DynamoDB', category: 'backend', imgUrl: '/skills/dynamodb.svg', orbit: 5 },
+  { name: 'Salesforce', category: 'tools', imgUrl: '/skills/salesforce.svg', orbit: 5 },
+  { name: 'Postman', category: 'tools', imgUrl: '/skills/postman.svg', orbit: 5 },
+  { name: 'Firebase', category: 'tools', imgUrl: '/skills/firebase.svg', orbit: 5 },
 ];
 
 export default function Skills() {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -538,28 +461,29 @@ export default function Skills() {
 
     // Animation Loop
     let animationId: number;
-    const clock = new THREE.Clock();
 
     const animate = () => {
       animationId = requestAnimationFrame(animate);
 
-      const elapsedTime = clock.getElapsedTime();
+      const elapsedTime = performance.now() / 1000;
 
       // Rotate skill orbits
-      orbits.forEach((orbit) => {
-        orbit.group.rotation.y += orbit.speed;
-      });
+      if (!reduceMotion) {
+        orbits.forEach((orbit) => {
+          orbit.group.rotation.y += orbit.speed;
+        });
 
-      // Pulse the central Sun glow
-      sunGlow.scale.setScalar(
-        1 + Math.sin(elapsedTime * sunConfig.glow.pulseSpeed) * sunConfig.glow.pulseAmount
-      );
+        // Pulse the central Sun glow
+        sunGlow.scale.setScalar(
+          1 + Math.sin(elapsedTime * sunConfig.glow.pulseSpeed) * sunConfig.glow.pulseAmount
+        );
 
-      // Camera position shift with mouse parallax
-      camera.position.x += (mouseX - camera.position.x) * cameraConfig.parallax.easing;
-      camera.position.y +=
-        (-mouseY + cameraConfig.position.y - camera.position.y) * cameraConfig.parallax.easing;
-      camera.lookAt(cameraConfig.lookAt.x, cameraConfig.lookAt.y, cameraConfig.lookAt.z);
+        // Camera position shift with mouse parallax
+        camera.position.x += (mouseX - camera.position.x) * cameraConfig.parallax.easing;
+        camera.position.y +=
+          (-mouseY + cameraConfig.position.y - camera.position.y) * cameraConfig.parallax.easing;
+        camera.lookAt(cameraConfig.lookAt.x, cameraConfig.lookAt.y, cameraConfig.lookAt.z);
+      }
 
       renderer.render(scene, camera);
     };
@@ -582,7 +506,7 @@ export default function Skills() {
       renderer.dispose();
       scene.clear();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <motion.section
@@ -595,11 +519,11 @@ export default function Skills() {
       {/* Front-Facing Content HUD Overlay */}
       <div className="absolute top-24 md:top-32 left-0 right-0 flex flex-col items-center pointer-events-none z-20 px-6">
         <div className="text-center space-y-4 max-w-3xl">
-          <h2 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+          <h2 className="font-headline-xl text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight filter drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
             Tech <span className="text-secondary font-bold">Expertise</span>
           </h2>
-          <p className="font-body-lg text-sm md:text-base text-on-surface-variant/85 max-w-xl mx-auto leading-relaxed select-none">
-            Exploring the technical frontiers through a decentralized ecosystem of modern frameworks and architecture.
+          <p className="font-body-lg text-sm md:text-base text-on-surface-variant/85 max-w-xl mx-auto leading-relaxed">
+            The languages, frameworks and tools I use to take features from idea to production.
           </p>
         </div>
       </div>

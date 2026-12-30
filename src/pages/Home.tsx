@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Sparkles, Star, ChevronDown } from 'lucide-react';
 import { Page } from '../types';
-import pic1 from '../../assets/pic1.webp';
+import portrait from '../../assets/portrait.webp';
 
 const typedRoles = ['<Developer>', '<Engineer>'];
 const typeSpeedMs = 90;
@@ -17,8 +17,11 @@ export default function Home({ setCurrentPage }: HomeProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedRole, setTypedRole] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reduceMotion) return;
+
     const currentRole = typedRoles[roleIndex];
     const isComplete = typedRole === currentRole;
     const isEmpty = typedRole.length === 1;
@@ -45,7 +48,7 @@ export default function Home({ setCurrentPage }: HomeProps) {
     }, delay);
 
     return () => window.clearTimeout(timeoutId);
-  }, [isDeleting, roleIndex, typedRole]);
+  }, [isDeleting, reduceMotion, roleIndex, typedRole]);
 
   return (
     <motion.section
@@ -68,11 +71,11 @@ export default function Home({ setCurrentPage }: HomeProps) {
           className="lg:col-span-4 flex flex-col items-start lg:items-start text-left lg:text-left order-1 lg:order-1"
         >
           <div className="space-y-4">
-            <h1 className="font-headline-xl text-4xl md:text-5xl lg:text-7xl font-extrabold text-white tracking-tighter leading-none select-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
-              Frontend<br className="hidden lg:block" /> Engineer
+            <h1 className="font-headline-xl text-4xl md:text-5xl xl:text-7xl font-extrabold text-white tracking-tighter leading-none filter drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]">
+              Full Stack<br className="hidden lg:block" /> Engineer
             </h1>
             <p className="font-label-md text-xs md:text-sm tracking-[0.25em] text-on-surface-variant/90 uppercase font-medium">
-              Building scalable systems.
+              Vue, Nuxt, React &amp; Node.js
             </p>
           </div>
           
@@ -102,10 +105,11 @@ export default function Home({ setCurrentPage }: HomeProps) {
             </div>
 
             {/* Circular Portrait Image Container */}
-            <div className="w-60 h-60 md:w-72 md:h-72 lg:w-96 lg:h-96 rounded-full border border-white/10 overflow-hidden bg-[#0a0a0a] shadow-[0_0_40px_rgba(255,255,255,0.05)] hover:border-white/20 transition-all duration-700 hover:scale-[1.02]">
+            <div className="w-60 h-60 md:w-72 md:h-72 lg:w-64 lg:h-64 xl:w-96 xl:h-96 rounded-full border border-white/10 overflow-hidden bg-[#0a0a0a] shadow-[0_0_40px_rgba(255,255,255,0.05)] hover:border-white/20 transition-all duration-700 hover:scale-[1.02]">
               <img
-                src={pic1}
+                src={portrait}
                 alt="Rakesh Bhambhani"
+                fetchPriority="high"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover grayscale brightness-95 contrast-105 group-hover:grayscale-0 transition-all duration-1000 ease-in-out"
               />
@@ -122,12 +126,12 @@ export default function Home({ setCurrentPage }: HomeProps) {
         >
           <div className="space-y-6 max-w-sm">
             <div className="space-y-3">
-              <h2 className="font-headline-lg text-2xl md:text-3xl font-bold text-white tracking-tight flex items-center gap-1 select-none filter drop-shadow-[0_0_10px_rgba(255,255,255,0.15)]" aria-label={typedRoles[roleIndex]}>
-                <span className="inline-block min-w-[8.5ch]">{typedRole}</span>
+              <h2 className="font-headline-lg text-2xl md:text-3xl font-bold text-white tracking-tight flex items-center gap-1 filter drop-shadow-[0_0_10px_rgba(255,255,255,0.15)]" aria-label={typedRoles[roleIndex]}>
+                <span className="inline-block min-w-[8.5ch]">{reduceMotion ? typedRoles[roleIndex] : typedRole}</span>
                 {/* <span className="inline-block h-7 md:h-9 w-px bg-white/80 animate-pulse" aria-hidden="true" /> */}
               </h2>
               <p className="font-body-lg text-sm md:text-base text-on-surface-variant/80 leading-relaxed font-normal">
-                Front end developer who writes clean, elegant and efficient code. Dedicated to building immersive, interactive modern web landscapes.
+                Software engineer with 4+ years of experience building web applications. I own features from requirements to production, modernize platforms, and help teams adopt AI-assisted development.
               </p>
             </div>
 
@@ -150,7 +154,7 @@ export default function Home({ setCurrentPage }: HomeProps) {
         onClick={() => setCurrentPage('about')}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 opacity-50 hover:opacity-100 cursor-pointer transition-opacity"
       >
-        <span className="font-label-sm text-[10px] tracking-[0.2em] uppercase text-on-surface-variant font-semibold">Descend</span>
+        <span className="font-label-sm text-[10px] tracking-[0.2em] uppercase text-on-surface-variant font-semibold">Scroll</span>
         <ChevronDown className="size-4 text-on-surface-variant" />
       </motion.div>
     </motion.section>

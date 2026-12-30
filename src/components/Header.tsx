@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Page } from '../types';
 import { Download, ExternalLink, Printer, X, Home, User, Briefcase, Code2, FolderGit2, Mail } from 'lucide-react';
-import logo from '../../assets/logo.webp';
+import logo from '../../assets/logo-small.webp';
 
 interface HeaderProps {
   currentPage: Page;
@@ -33,18 +33,18 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
 
   return (
     <>
-      <header className="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] md:w-auto z-50 flex items-center justify-between gap-6 md:gap-12 rounded-full px-6 md:px-8 py-3 border border-white/10 bg-[#131313]/60 backdrop-blur-xl bg-clip-padding shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+      <header className="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] lg:w-auto z-50 flex items-center justify-between gap-6 lg:gap-12 rounded-full px-6 md:px-8 py-3 border border-white/10 bg-[#131313]/60 backdrop-blur-xl bg-clip-padding shadow-[0_0_30px_rgba(255,255,255,0.05)]">
         {/* Brand */}
         <div 
           onClick={() => setCurrentPage('home')}
           className="font-headline-sm flex items-center whitespace-nowrap text-lg md:text-xl text-white tracking-tight font-bold cursor-pointer hover:scale-105 transition-transform -ml-1"
         >
           <img src={logo} alt="Rakesh Bhambhani Logo" className="inline-block w-8 h-8 md:w-8 md:h-8 mr-2 rounded-full shrink-0" />
-          Rakesh<span className="text-secondary font-medium">.Dev</span>
+          Rakesh<span className="text-accent font-medium">.Dev</span>
         </div>
 
-        {/* Navigation - Tablet & Desktop */}
-        <nav className="hidden md:flex items-center gap-6">
+        {/* Navigation - Desktop; narrower screens use the bottom bar */}
+        <nav className="hidden lg:flex items-center gap-6">
           {navItems.map((item) => {
             const isActive = currentPage === item.value;
             return (
@@ -59,7 +59,7 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
                 {isActive && (
                   <motion.div
                     layoutId="activeTabIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent rounded-full"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -77,8 +77,8 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
         </button>
       </header>
 
-      {/* Mobile Bottom HUD Bar */}
-      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] z-50 flex justify-around items-center rounded-full px-2 sm:px-4 py-3 border border-white/10 bg-[#131313]/80 backdrop-blur-xl shadow-[0_-5px_25px_rgba(0,0,0,0.5)]">
+      {/* Mobile & Tablet Bottom HUD Bar */}
+      <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] z-50 flex justify-around items-center rounded-full px-2 sm:px-4 py-3 border border-white/10 bg-[#131313]/80 backdrop-blur-xl shadow-[0_-5px_25px_rgba(0,0,0,0.5)]">
         {navItems.map((item) => {
           const isActive = currentPage === item.value;
           const Icon = item.icon;
@@ -88,7 +88,7 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
               onClick={() => setCurrentPage(item.value)}
               aria-label={item.label}
               className={`flex items-center gap-1.5 text-xs font-medium py-2 px-2.5 sm:px-3 rounded-full transition-all ${
-                isActive ? 'text-white bg-white/10' : 'text-on-surface-variant/60 hover:text-white'
+                isActive ? 'text-accent bg-white/10' : 'text-on-surface-variant/60 hover:text-white'
               }`}
             >
               <Icon className="size-4 shrink-0 sm:hidden" />

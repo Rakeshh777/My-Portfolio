@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
 import { Page } from '../types';
 
 interface StarfieldProps {
@@ -15,6 +16,7 @@ interface Star {
 }
 
 export default function Starfield({}: StarfieldProps) {
+  const reduceMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -67,6 +69,7 @@ export default function Starfield({}: StarfieldProps) {
       height = window.innerHeight;
       canvas.width = width;
       canvas.height = height;
+      if (reduceMotion) animate(); // Resizing clears the canvas, and no loop will redraw it.
     };
 
     window.addEventListener('resize', handleResize);
@@ -138,7 +141,8 @@ export default function Starfield({}: StarfieldProps) {
         }
       });
 
-      animationFrameId = requestAnimationFrame(animate);
+      // With reduced motion, draw the stars once and leave them still.
+      if (!reduceMotion) animationFrameId = requestAnimationFrame(animate);
     };
 
     animate();
@@ -148,7 +152,7 @@ export default function Starfield({}: StarfieldProps) {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
     };
-  }, []); // Empty dependency array ensures continuous, seamless animation when navigating
+  }, [reduceMotion]); // Not tied to currentPage, so the animation is seamless when navigating
 
   return (
     <canvas
